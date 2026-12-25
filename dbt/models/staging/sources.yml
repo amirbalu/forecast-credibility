@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: raw
+    schema: main
+    description: Tables built by the Python scripts in pipeline/
+    tables:
+      - name: universe
+      - name: xbrl_facts
+      - name: ai_extractions
+      - name: release_primary
+      - name: release_times
+      - name: prices

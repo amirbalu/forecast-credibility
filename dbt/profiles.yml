@@ -1,0 +1,10 @@
+# Tells dbt which database to use. No secrets here: it's a local file.
+# Run dbt from inside this folder:  cd dbt && uv run dbt build
+forecast_credibility:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/forecast.duckdb
+      schema: metrics      # dbt's tables go here, separate from the raw tables
+      threads: 1

@@ -1,0 +1,11 @@
+accession_number,ticker,reason
+0001373715-24-000009,NOW,"Guided subscription revenue only; the quote Claude saved was just the table title, so the wording rule could not see it"
+0001157523-19-001784,GEN,"Guidance included the Enterprise division; the actual leaves it out because it was being sold to Broadcom"
+0000077360-16-000079,PNR,"Actual leaves out a division moved to discontinued operations after the guidance"
+0001193125-18-121785,NVT,"The release is by its former parent Pentair, and the guidance is Pentair's"
+0001171843-15-002307,TTMI,"Actual includes one month of Viasystems, acquired after the guidance"
+0001299933-16-002338,MKSI,"Actual includes two months of Newport, acquired after the guidance"
+0001157523-17-000493,ADI,"Actual includes Linear Technology, acquired after the guidance"
+0000006281-21-000196,ADI,"Actual includes Maxim, acquired after the guidance"
+0001628280-22-014496,TTWO,"Actual includes Zynga, acquired after the guidance"
+0001441816-18-000133,MDB,"Q4 formula mixes two accounting rules: our 96.3M vs 85.5M in the company's own release"

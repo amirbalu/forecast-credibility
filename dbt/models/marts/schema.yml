@@ -1,0 +1,81 @@
+version: 2
+models:
+  - name: fct_guidance_error
+    description: "Model 1. How far actual revenue landed from the midpoint of the company's own guidance. One row per company-quarter."
+    columns:
+      - name: accession_number
+        description: The 8-K the guidance came from.
+        data_tests: [unique, not_null]
+      - name: actual_revenue
+        description: Revenue as first reported (never a later restatement).
+        data_tests: [not_null]
+      - name: guidance_error
+        description: "(actual - midpoint) / midpoint. Positive means the company beat its guidance."
+        data_tests: [not_null]
+
+  - name: fct_guidance_outcome
+    description: "Model 2, part 1. Model 1 plus a label for where the actual landed. One row per company-quarter."
+    columns:
+      - name: accession_number
+        description: The 8-K the guidance came from.
+        data_tests: [unique, not_null]
+      - name: outcome
+        description: "above, inside or below the guided range; no_range if a single number was guided."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [above, inside, below, no_range]
+
+  - name: company_credibility
+    description: "Model 2, part 2, and Model 3. One row per company over its whole history. Do not use in the backtest: it knows the future."
+    columns:
+      - name: cik
+        description: SEC company number.
+        data_tests: [unique, not_null]
+      - name: above_range_rate
+        description: Share of quarters above the guided range (quarters with no range are left out).
+      - name: inside_range_rate
+        description: Share of quarters inside the guided range.
+      - name: below_range_rate
+        description: Share of quarters below the guided range.
+      - name: typical_error
+        description: Median guidance error.
+        data_tests: [not_null]
+      - name: beat_rate
+        description: Share of quarters above the midpoint.
+      - name: unpredictability
+        description: Median distance from the company's own typical error. Small means predictable.
+        data_tests: [not_null]
+      - name: enough_history
+        description: True with at least 8 usable quarters.
+      - name: sandbagging_score
+        description: "typical_error x |beat_rate - miss_rate|, in percentage points. Empty with fewer than 8 quarters."
+
+unit_tests:
+  - name: company_a_sandbags_company_b_is_random
+    description: "Checkpoint question 2. A beats by 1% every quarter; B is off by 8% either way."
+    model: company_credibility
+    given:
+      - input: ref('fct_guidance_outcome')
+        rows:
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2020-03-31', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2020-03-31', guidance_error: -0.08, outcome: below}
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2020-06-30', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2020-06-30', guidance_error: 0.08, outcome: above}
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2020-09-30', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2020-09-30', guidance_error: -0.08, outcome: below}
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2020-12-31', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2020-12-31', guidance_error: 0.08, outcome: above}
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2021-03-31', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2021-03-31', guidance_error: -0.08, outcome: below}
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2021-06-30', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2021-06-30', guidance_error: 0.08, outcome: above}
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2021-09-30', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2021-09-30', guidance_error: -0.08, outcome: below}
+          - {cik: 1, ticker: A, sector_group: Test, period_end: '2021-12-31', guidance_error: 0.01, outcome: above}
+          - {cik: 2, ticker: B, sector_group: Test, period_end: '2021-12-31', guidance_error: 0.08, outcome: above}
+    expect:
+      rows:
+        - {ticker: A, beat_rate: 1.0, above_range_rate: 1.0, unpredictability: 0.0, sandbagging_score: 1.0}
+        - {ticker: B, beat_rate: 0.5, above_range_rate: 0.5, unpredictability: 0.08, sandbagging_score: 0.0}

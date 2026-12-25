@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: score_frozen_2020
+    description: Sandbagging score built only from results filed by 2020-12-31. This is the score the backtest uses.
+    columns:
+      - name: cik
+        description: SEC company number.
+        data_tests: [unique, not_null]
+      - name: score_group
+        description: "1 = lowest third, 3 = highest third (biggest sandbaggers)."
+        data_tests: [not_null]
+  - name: fct_results_release
+    description: First earnings release after each quarter end, with its New York time.
+    columns:
+      - name: accession_number
+        description: The 8-K filing.
+        data_tests: [unique, not_null]
+  - name: fct_backtest_events
+    description: Results releases in 2021-2025 by companies with a frozen score.
+    columns:
+      - name: accession_number
+        description: The 8-K filing.
+        data_tests: [unique, not_null]
+      - name: rolling_score
+        description: Backup score using everything filed before this release.
+  - name: fct_event_returns
+    description: Stock return from two trading days before day 0 to one day after, minus the market's.
+    columns:
+      - name: accession_number
+        description: The 8-K filing.
+        data_tests: [unique, not_null]
+      - name: abnormal_return
+        description: Stock return minus SPY return over the same three days.
+        data_tests: [not_null]
+      - name: drift_20_days
+        description: Stock minus SPY over the 20 trading days after the reaction window.
+        data_tests: [not_null]

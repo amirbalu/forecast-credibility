@@ -1,0 +1,15 @@
+[project]
+name = "forecast-credibility"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.21.0",
+    "beautifulsoup4>=4.15.0",
+    "dbt-duckdb>=1.12.0",
+    "duckdb>=2.0.1",
+    "jupyter>=1.1.1",
+    "lxml>=6.2.1",
+    "pandas>=3.1.2",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]

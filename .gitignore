@@ -1,0 +1,34 @@
+# --- Secrets: NEVER upload ---
+# .env holds your SEC name/email and (later) your Claude API key.
+.env
+.env.*
+!.env.example
+
+# --- Data: rebuilt by running the code, so not uploaded ---
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# --- Python environment and caches: each machine makes its own ---
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- dbt build output (used in Week 3) ---
+target/
+dbt_packages/
+logs/
+
+# --- Mac clutter ---
+.DS_Store
+
+# dbt
+.user.yml
+
+# --- Personal notes and practice: kept on this computer only ---
+GUIDE.md
+LEARNING.md
+TALKING_POINTS.md
+notebooks/

@@ -1,0 +1,22 @@
+name: forecast_credibility
+version: "1.0.0"
+profile: forecast_credibility
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  forecast_credibility:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+    backtest:
+      +materialized: table
