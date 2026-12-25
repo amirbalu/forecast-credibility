@@ -4,9 +4,11 @@
 
 I read 9,199 earnings releases with the Claude API, compared each company's revenue guidance with what it later reported, scored companies on how predictably they beat their own guidance, and tested whether that score says anything about their stock.
 
+**[See the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/amir.balu1545/viz/DoCompaniesLowballTheirOwnForecasts/Dashboard1)**
+
 ## What I found
 
-1. **Companies guide low.** Actual revenue beat the midpoint of the company's own guidance **86.5%** of the time (3,215 company-quarters, 120 companies, 2015–2026). When a range was given, 56% of results landed above it, 39% inside and 5% below.
+1. **Companies guide low.** Actual revenue beat the midpoint of the company's own guidance **86.5%** of the time (3,215 company-quarters, 120 companies, 2015–2026). When a range was given, 57% of results landed above it, 39% inside and 5% below.
 2. **It is a habit, and it is predictable.** Companies with the highest scores at the end of 2020 went on to beat their midpoint **96%** of the time in 2021–2025, against **82%** for the lowest-scoring group.
 3. **I found no reliable stock advantage.** Around earnings, the high-score group did 0.50 percentage points better than the low-score group, but that is well within normal noise (**t = 1.05**; my rule, set beforehand, required 2).
 
@@ -24,7 +26,7 @@ flowchart LR
     E --> G
 ```
 
-**Tools:** Python, SQL, DuckDB, dbt, Claude API (Haiku 5.5), pandas
+**Tools:** Python, SQL, DuckDB, dbt, Claude API (Haiku 5.5), pandas, Tableau
 
 | Step | What happens |
 |---|---|
@@ -83,6 +85,9 @@ uv run python pipeline/13_prices.py
 (cd dbt && uv run dbt build)
 uv run python pipeline/11_verify_actuals.py
 uv run python pipeline/14_backtest.py
+
+# 5. Save the files behind the Tableau dashboard
+uv run python pipeline/15_export_dashboard.py
 ```
 
 Results can shift slightly if you rebuild later, because the company list and SEC data keep updating. Price data is not included: Tiingo's free plan is for personal use.
@@ -94,5 +99,6 @@ Results can shift slightly if you rebuild later, because the company list and SE
 | `pipeline/` | Python scripts, numbered in order |
 | `dbt/` | SQL models and tests |
 | `labels/` | My hand-labeled answer key |
+| `dashboard/` | The two data files behind the Tableau dashboard |
 
 I built this with Claude Code as a coding assistant. I labeled the answer key myself, with help on a few early rows while learning the format.
